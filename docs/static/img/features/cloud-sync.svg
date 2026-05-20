@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="250" viewBox="0 0 400 250">
+  <rect width="400" height="250" fill="#fff3e0"/>
+  <text x="200" y="120" font-family="Arial" font-size="20" fill="#e65100" text-anchor="middle">Cloud Sync Dashboard</text>
+  <text x="200" y="150" font-family="Arial" font-size="14" fill="#666" text-anchor="middle">Real-time synchronization panel</text>
+</svg>

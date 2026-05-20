@@ -1,0 +1,74 @@
+---
+sidebar_position: 1
+---
+
+# Getting Started
+
+Welcome to **CompareSaurus API v2** - the enhanced solution for integrating version control into your documentation workflow.
+
+## Overview
+
+CompareSaurus API v2 provides an expanded set of endpoints for managing, comparing, and analyzing documentation versions. Our API is designed to be intuitive, powerful, and now supports real-time synchronization.
+
+## Prerequisites
+
+Before you begin, ensure you have the following:
+
+- Node.js version 20.0 or higher
+- npm, yarn, or pnpm package manager
+- A valid API key from your dashboard
+- A CompareSaurus Cloud account (new in v2)
+
+## Installation
+
+Install the CompareSaurus SDK using your preferred package manager:
+
+```bash
+npm install @comparesaurus/sdk@^2.0.0
+```
+
+Or with yarn:
+
+```bash
+yarn add @comparesaurus/sdk@^2.0.0
+```
+
+Or with pnpm:
+
+```bash
+pnpm add @comparesaurus/sdk@^2.0.0
+```
+
+## Quick Start
+
+Here's a simple example to get you started:
+
+```javascript
+import { CompareSaurus } from '@comparesaurus/sdk';
+
+const client = new CompareSaurus({
+  apiKey: process.env.COMPARESAURUS_API_KEY,
+  cloudSync: true,
+});
+
+const versions = await client.getVersions();
+console.log(versions);
+
+// New in v2: Real-time sync
+client.on('versionChanged', (newVersion) => {
+  console.log('Version updated:', newVersion);
+});
+```
+
+## Configuration
+
+The SDK supports multiple configuration options:
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| apiKey | string | - | Your API key |
+| baseUrl | string | https://api-v2.comparesaurus.io | Base URL for API requests |
+| timeout | number | 10000 | Request timeout in milliseconds |
+| retries | number | 5 | Number of retry attempts |
+| cloudSync | boolean | false | Enable real-time cloud synchronization |
+| cacheEnabled | boolean | true | Enable response caching |

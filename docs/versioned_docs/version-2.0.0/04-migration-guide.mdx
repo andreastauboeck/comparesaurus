@@ -1,0 +1,61 @@
+---
+sidebar_position: 4
+---
+
+# Migration Guide
+
+This guide helps you migrate your documentation between major versions.
+
+## Migrating from v0.x to v1.0.0
+
+The v1.0.0 release introduces several breaking changes. Follow these steps to ensure a smooth migration.
+
+### Step 1: Update Dependencies
+
+```bash
+npm install @comparesaurus/sdk@^1.0.0
+```
+
+### Step 2: Update Configuration
+
+The configuration format has changed. Update your config file:
+
+**Old format (v0.x):**
+```javascript
+{
+  key: 'your-api-key',
+  url: 'https://old-api.comparesaurus.io'
+}
+```
+
+**New format (v1.0.0):**
+```javascript
+{
+  apiKey: 'your-api-key',
+  baseUrl: 'https://api.comparesaurus.io'
+}
+```
+
+### Step 3: Update API Calls
+
+The response format has been standardized. Update your code to handle the new response structure.
+
+### Migration Checklist
+
+| Task | Status |
+|------|--------|
+| Update SDK version | Required |
+| Update configuration | Required |
+| Update API calls | Required |
+| Run migration script | Recommended |
+| Test all integrations | Required |
+
+## Common Issues
+
+### Issue: Authentication fails after migration
+
+**Solution:** Ensure you're using the new `apiKey` field instead of `key`.
+
+### Issue: Old endpoints return 404
+
+**Solution:** Update your base URL to the new API endpoint.

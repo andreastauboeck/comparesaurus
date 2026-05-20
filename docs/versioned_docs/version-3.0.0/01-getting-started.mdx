@@ -1,0 +1,88 @@
+---
+sidebar_position: 1
+---
+
+# Getting Started
+
+Welcome to **CompareSaurus API v3** - the next-generation platform for documentation version management with AI-powered insights.
+
+## Overview
+
+CompareSaurus API v3 revolutionizes documentation version control with machine learning-powered analysis, automated change detection, and seamless team collaboration.
+
+## Prerequisites
+
+Before you begin, ensure you have the following:
+
+- Node.js version 22.0 or higher
+- npm, yarn, pnpm, or bun package manager
+- A valid API key from your dashboard
+- A CompareSaurus Cloud account (required in v3)
+- AI features enabled on your account
+
+## Installation
+
+Install the CompareSaurus SDK v3 using your preferred package manager:
+
+```bash
+npm install @comparesaurus/sdk@^3.0.0
+```
+
+Or with yarn:
+
+```bash
+yarn add @comparesaurus/sdk@^3.0.0
+```
+
+Or with pnpm:
+
+```bash
+pnpm add @comparesaurus/sdk@^3.0.0
+```
+
+Or with bun:
+
+```bash
+bun add @comparesaurus/sdk@^3.0.0
+```
+
+## Quick Start
+
+Here's a simple example to get you started:
+
+```javascript
+import { CompareSaurus } from '@comparesaurus/sdk';
+
+const client = new CompareSaurus({
+  apiKey: process.env.COMPARESAURUS_API_KEY,
+  cloudSync: true,
+  aiInsights: true,
+});
+
+const versions = await client.getVersions();
+console.log(versions);
+
+// AI-powered change analysis
+const analysis = await client.analyzeChanges('v1.0.0', 'v2.0.0');
+console.log(analysis.summary);
+
+// Real-time collaboration
+client.on('collaboratorChange', (event) => {
+  console.log(`${event.user} modified ${event.page}`);
+});
+```
+
+## Configuration
+
+The SDK supports multiple configuration options:
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| apiKey | string | - | Your API key |
+| baseUrl | string | https://api-v3.comparesaurus.io | Base URL for API requests |
+| timeout | number | 15000 | Request timeout in milliseconds |
+| retries | number | 3 | Number of retry attempts |
+| cloudSync | boolean | true | Enable real-time cloud synchronization |
+| aiInsights | boolean | true | Enable AI-powered change analysis |
+| collaboration | boolean | true | Enable team collaboration features |
+| webhookUrl | string | - | URL for change notifications |

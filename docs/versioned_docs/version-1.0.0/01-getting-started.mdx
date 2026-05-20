@@ -1,0 +1,59 @@
+---
+sidebar_position: 1
+---
+
+# Getting Started
+
+Welcome to **CompareSaurus API** - the ultimate solution for integrating version control into your documentation workflow.
+
+## Overview
+
+CompareSaurus API provides a robust set of endpoints for managing, comparing, and analyzing documentation versions. Our API is designed to be intuitive and powerful.
+
+## Prerequisites
+
+Before you begin, ensure you have the following:
+
+- Node.js version 18.0 or higher
+- npm or yarn package manager
+- A valid API key from your dashboard
+
+## Installation
+
+Install the CompareSaurus SDK using your preferred package manager:
+
+```bash
+npm install @comparesaurus/sdk
+```
+
+Or with yarn:
+
+```bash
+yarn add @comparesaurus/sdk
+```
+
+## Quick Start
+
+Here's a simple example to get you started:
+
+```javascript
+import { CompareSaurus } from '@comparesaurus/sdk';
+
+const client = new CompareSaurus({
+  apiKey: process.env.COMPARESAURUS_API_KEY,
+});
+
+const versions = await client.getVersions();
+console.log(versions);
+```
+
+## Configuration
+
+The SDK supports multiple configuration options:
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| apiKey | string | - | Your API key |
+| baseUrl | string | https://api.comparesaurus.io | Base URL for API requests |
+| timeout | number | 5000 | Request timeout in milliseconds |
+| retries | number | 3 | Number of retry attempts |

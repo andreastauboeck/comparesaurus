@@ -1,0 +1,117 @@
+---
+sidebar_position: 2
+---
+
+# API Reference
+
+This document provides a comprehensive reference for all available API endpoints in v3.
+
+## Authentication
+
+All API requests require authentication using an API key or OAuth 2.0 token. Include your credentials in the header:
+
+```
+Authorization: Bearer YOUR_API_KEY
+```
+
+Or for OAuth:
+
+```
+Authorization: Bearer OAUTH_ACCESS_TOKEN
+```
+
+## Endpoints
+
+### GET /api/v3/versions
+
+Retrieve all available documentation versions with enhanced metadata and AI insights.
+
+**Response:**
+
+```json
+{
+  "versions": [
+    { 
+      "id": "v1.0.0", 
+      "label": "Version 1.0.0", 
+      "released": "2024-01-15",
+      "status": "archived",
+      "changeCount": 0
+    },
+    { 
+      "id": "v2.0.0", 
+      "label": "Version 2.0.0", 
+      "released": "2024-06-20",
+      "status": "stable",
+      "changeCount": 47
+    },
+    { 
+      "id": "v3.0.0", 
+      "label": "Version 3.0.0", 
+      "released": "2024-12-01",
+      "status": "current",
+      "changeCount": 89
+    }
+  ]
+}
+```
+
+### POST /api/v3/compare
+
+Compare two documentation versions with AI-powered analysis and natural language summaries.
+
+**Request Body:**
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| sourceVersion | string | Yes | The source version ID |
+| targetVersion | string | Yes | The target version ID |
+| includeDeleted | boolean | No | Include deleted pages (default: true) |
+| format | string | No | Output format: "json", "html", "diff", or "markdown" (default: "json") |
+| aiSummary | boolean | No | Generate AI-powered change summary (default: true) |
+| severity | string | No | Filter by change severity: "all", "major", "minor" (default: "all") |
+
+### GET /api/v3/pages/:version
+
+List all pages for a specific version with metadata and change indicators.
+
+### POST /api/v3/pages/:version
+
+Create a new page in a specific version.
+
+### PUT /api/v3/pages/:version/:pageId
+
+Update an existing page with version tracking.
+
+### DELETE /api/v3/pages/:version/:pageId
+
+Delete a specific page from a version.
+
+### GET /api/v3/ai/analyze
+
+Get AI-powered analysis of documentation changes.
+
+### POST /api/v3/webhooks
+
+Register a webhook for change notifications.
+
+## Rate Limits
+
+| Plan | Requests/minute | Requests/day | AI Analysis/day | Team Members |
+|------|-----------------|--------------|-----------------|--------------|
+| Free | 30 | 500 | 10 | 1 |
+| Pro | 300 | 25,000 | 1,000 | 10 |
+| Enterprise | Unlimited | Unlimited | Unlimited | Unlimited |
+
+## Error Codes
+
+| Code | Description | Solution |
+|------|-------------|----------|
+| 400 | Bad Request - Invalid parameters | Check request body schema |
+| 401 | Unauthorized - Invalid credentials | Verify your API key or OAuth token |
+| 403 | Forbidden - Insufficient permissions | Upgrade your plan or check permissions |
+| 404 | Not Found - Resource does not exist | Verify the resource ID |
+| 422 | Unprocessable Entity - AI analysis failed | Retry or contact support |
+| 429 | Too Many Requests - Rate limit exceeded | Wait and retry |
+| 500 | Internal Server Error | Contact support |
+| 503 | Service Unavailable | Check status page |

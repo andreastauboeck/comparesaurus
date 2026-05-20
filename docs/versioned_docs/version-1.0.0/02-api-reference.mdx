@@ -1,0 +1,72 @@
+---
+sidebar_position: 2
+---
+
+# API Reference
+
+This document provides a comprehensive reference for all available API endpoints.
+
+## Authentication
+
+All API requests require authentication using an API key. Include your key in the header:
+
+```
+Authorization: Bearer YOUR_API_KEY
+```
+
+## Endpoints
+
+### GET /api/v1/versions
+
+Retrieve all available documentation versions.
+
+**Response:**
+
+```json
+{
+  "versions": [
+    { "id": "v1.0.0", "label": "Version 1.0.0", "released": "2024-01-15" },
+    { "id": "v2.0.0", "label": "Version 2.0.0", "released": "2024-06-20" }
+  ]
+}
+```
+
+### POST /api/v1/compare
+
+Compare two documentation versions and return the differences.
+
+**Request Body:**
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| sourceVersion | string | Yes | The source version ID |
+| targetVersion | string | Yes | The target version ID |
+| includeDeleted | boolean | No | Include deleted pages (default: false) |
+| format | string | No | Output format: "json" or "html" (default: "json") |
+
+### GET /api/v1/pages/:version
+
+List all pages for a specific version.
+
+### DELETE /api/v1/pages/:version/:pageId
+
+Delete a specific page from a version.
+
+## Rate Limits
+
+| Plan | Requests/minute | Requests/day |
+|------|-----------------|--------------|
+| Free | 60 | 1,000 |
+| Pro | 600 | 50,000 |
+| Enterprise | Unlimited | Unlimited |
+
+## Error Codes
+
+| Code | Description |
+|------|-------------|
+| 400 | Bad Request - Invalid parameters |
+| 401 | Unauthorized - Invalid API key |
+| 403 | Forbidden - Insufficient permissions |
+| 404 | Not Found - Resource does not exist |
+| 429 | Too Many Requests - Rate limit exceeded |
+| 500 | Internal Server Error |
