@@ -4,6 +4,8 @@ import type * as Preset from '@docusaurus/preset-classic';
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
+const isProd = process.env.NODE_ENV === 'production';
+
 const config: Config = {
   title: 'CompareSaurus',
   tagline: 'Docusaurus Version Comparison Addon',
@@ -11,9 +13,8 @@ const config: Config = {
 
   // Set the production url of your site here
   url: 'https://andreas-tauboeck.github.io',
-  // Set the /<baseUrl>/ pathname under which your site is served
-  // For GitHub pages deployment, it is often '/<projectName>/'
-  baseUrl: '/comparesaurus/',
+  // Use '/comparesaurus/' for production (GitHub Pages) and '/' for local dev
+  baseUrl: isProd ? '/comparesaurus/' : '/',
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
@@ -70,6 +71,11 @@ const config: Config = {
           sidebarId: 'tutorialSidebar',
           position: 'left',
           label: 'Documentation',
+        },
+        {
+          type: 'docsVersionDropdown',
+          position: 'left',
+          dropdownActiveItemClassName: 'navbar__link--active',
         },
         {
           href: 'https://github.com/andreas-tauboeck/comparesaurus',
